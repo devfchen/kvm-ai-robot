@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KVMARM 邮件列表 AI 总结报告</title>
+    <style>
+        body {
+            font-family: 'Courier New', 'Courier', monospace;
+            line-height: 1.5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            background-color: #ffffff;
+            color: #222;
+        }
+        .container {
+            background: #ffffff;
+        }
+        h1 {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 0.3em;
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+        h2 {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #000;
+            margin-top: 2em;
+            margin-bottom: 0.6em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #111;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        h4 {
+            font-size: 1.05em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 1.2em;
+            margin-bottom: 0.5em;
+        }
+        .meta-info {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .meta-info p {
+            margin: 6px 0;
+            color: #444;
+        }
+        .meta-info strong {
+            color: #000;
+            font-weight: bold;
+        }
+        .stats {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 1px solid #000;
+        }
+        .stat-card {
+            display: table-cell;
+            border: 1px solid #000;
+            padding: 12px 15px;
+            text-align: center;
+            background: #fafafa;
+        }
+        .stat-card h3 {
+            margin: 0;
+            color: #000;
+            font-size: 1.8em;
+            font-weight: bold;
+            border: none;
+            padding: 0;
+        }
+        .stat-card p {
+            margin: 5px 0 0 0;
+            color: #444;
+            font-size: 0.9em;
+            font-weight: normal;
+        }
+        .category {
+            margin: 30px 0;
+        }
+        .thread {
+            margin: 25px 0;
+            padding: 15px;
+            background: #fafafa;
+            border: 1px solid #ccc;
+            page-break-inside: avoid;
+        }
+        .thread-header {
+            margin-bottom: 12px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .thread-header h3 {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #000;
+            margin: 0;
+        }
+        .thread-meta {
+            display: block;
+            margin: 8px 0 12px 0;
+            font-size: 0.9em;
+            color: #555;
+            font-style: italic;
+        }
+        .thread-meta span {
+            margin-right: 15px;
+        }
+        .ai-summary {
+            background: #fff;
+            border-left: 3px solid #666;
+            padding: 12px 15px;
+            margin: 15px 0;
+            line-height: 1.6;
+            color: #222;
+            font-style: italic;
+        }
+        .email-list {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 10px 15px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 0.88em;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .email-item {
+            margin: 4px 0;
+            padding: 2px 0;
+            color: #222;
+        }
+        .email-item.historical {
+            background: #f5f5f5;
+            border-left: 3px solid #999;
+            padding-left: 8px;
+            opacity: 0.8;
+        }
+        .email-item.new {
+            background: #fffef0;
+            border-left: 3px solid #0066cc;
+            padding-left: 8px;
+        }
+        .email-date {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .email-date.historical {
+            color: #666;
+        }
+        .email-sender {
+            color: #c30;
+            font-weight: normal;
+        }
+        .email-subject {
+            color: #000;
+        }
+        .historical-marker {
+            color: #999;
+            font-size: 0.85em;
+            font-style: italic;
+        }
+        .new-marker {
+            color: #0066cc;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .archive-link {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 10px 20px;
+            background: #333;
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid #000;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .archive-link:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>KVMARM Mailing List Analysis Report</h1>
+
+        <div class="meta-info">
+            <p><strong>Generated:</strong> 2026-12-21 04:11</p>
+            <p><strong>Time Period:</strong> 2026年12月 第51周 (12/14 - 12/20)</p>
+            <p><strong>Total Messages:</strong> 420 | <strong>Total Threads:</strong> 47</p>
+            <p style="text-align: center;"><a href="archive.html" class="archive-link">📚 历史归档 Archive</a></p>
+        </div>
+
+
+        <div class="category">
+            <h2>PATCH</h2>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v12 00/37] coco: guest: Add a shared-granule allocator for host-shared memory</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>71 messages</span>
+                    <span>8 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:71, 50409 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 00/37] coco: guest: Add a shared-granule allocator for host-shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 01/37] MAINTAINERS: Add CoCo memory sharing and encryption entry</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 02/37] mm: Add an allocator for CoCo shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 03/37] x86/mm: Use the non-zeroing decryption helper for VGA mappings</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 04/37] s390/mm: Clear memory before making it shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 05/37] powerpc/pseries: Clear memory after making it shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 06/37] arm64: Zero memory during private-to-shared transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 07/37] x86: Preserve nonzeroing behavior for SME mappings</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 08/37] x86/sev: Preserve nonzeroing behavior for guest request buffers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 09/37] x86/mm: Clear memory after successful decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 10/37] mm: Document zeroing by set_memory_decrypted() and update the fallback</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 11/37] drivers: hv: Remove redundant clearing after decryption</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 12/37] dma-direct: Avoid redundant clearing of shared allocations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 13/37] mm: Avoid zeroing CoCo shared allocations twice</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks with alloc_cc_shared_node</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with alloc_cc_shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 16/37] x86/kvmclock: Allocate clock memory with alloc_cc_shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 17/37] ptp: kvm: Allocate clock pairing buffer with alloc_cc_shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 18/37] virt: sev-guest: Allocate certificate buffer with alloc_cc_shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 19/37] irqchip/gic-v3-its: Resolve the default NUMA node explicitly</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 21/37] dma-contiguous: Prepare allocation and free interfaces for shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 22/37] dma-contiguous: Enforce shared-granule alignment and page counts</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 23/37] dma-contiguous: Support allocations without a device</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 24/37] dma-contiguous: Allocate shared CMA memory based on DMA attributes</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 25/37] dma-pool: Use CoCo shared allocation helpers for atomic pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 26/37] dma-direct: Add __dma_direct_free_pages()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 27/37] dma-contiguous: Identify shared CMA allocations before release</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 28/37] dma-direct: Use CoCo shared allocation and release</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 30/37] swiotlb: Use the shared allocator for the late default pool</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 31/37] swiotlb: Align early pools to the CoCo sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 32/37] swiotlb: Use CoCo transition helpers for early pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 33/37] swiotlb: Avoid redundant clearing of shared pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 34/37] swiotlb: Reject misaligned restricted DMA pools for CoCo guests</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 35/37] dma-buf: system_heap: Limit scatterlist entries to the buffer size</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 36/37] dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v12 37/37] swiotlb: Make rounded early pool capacity allocatable</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dave Hansen <span class="email-sender">&lt;dave.hansen@intel.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jason Gunthorpe <span class="email-sender">&lt;jgg@nvidia.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dave Hansen <span class="email-sender">&lt;dave.hansen@intel.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 10/37] mm: Document zeroing by
+ set_memory_decrypted() and update the fallback</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 11/37] drivers: hv: Remove redundant clearing after
+ decryption</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks
+ with alloc_cc_shared_node</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with
+ alloc_cc_shared</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 21/37] dma-contiguous: Prepare allocation and free
+ interfaces for shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 25/37] dma-pool: Use CoCo shared allocation helpers
+ for atomic pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 28/37] dma-direct: Use CoCo shared allocation and
+ release</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 29/37] swiotlb: Use the shared allocator for dynamic
+ pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 30/37] swiotlb: Use the shared allocator for the
+ late default pool</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 33/37] swiotlb: Avoid redundant clearing of shared
+ pools</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 36/37] dma-buf: system_heap: Allocate shared buffers
+ using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 37/37] swiotlb: Make rounded early pool capacity
+ allocatable</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator for
+ host-shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: David Hildenbrand (Arm) <span class="email-sender">&lt;david@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dave Hansen <span class="email-sender">&lt;dave.hansen@intel.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
+ for host-shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v7 00/11] KVM: arm64: CCA: Prepare Realm memory management</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>35 messages</span>
+                    <span>6 participants</span>
+                    <span>Started: 2026-12-10</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:15 新:20, 5991 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 00/11] KVM: arm64: CCA: Prepare Realm memory management</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM flavour</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM
+ flavour</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 00/11] KVM: arm64: CCA: Prepare Realm memory management</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Abhishek Kumar Gupta <span class="email-sender">&lt;abhishek.gupta@oss.qualcomm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>33 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:33, 28209 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults for protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 02/12] KVM: arm64: CCA: Introduce Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 03/12] KVM: arm64: Pass range filter to stage2_unmap_range</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 04/12] KVM: arm64: Dispatch stage-2 destruction by VM flavor</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for creating a realm</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 08/12] KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 09/12] KVM: arm64: CCA: Advertise private memory support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 10/12] KVM: arm64: Select protected VM behaviour by VM flavour</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 09/12] KVM: arm64: CCA: Advertise private memory
+ support for Realms</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
+ for protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
+ for protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kohei Enju <span class="email-sender">&lt;enju.kohei@fujitsu.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Steven Price <span class="email-sender">&lt;steven.price@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
+ memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v4 00/18] KVM: arm64: selftests: Tests for protected VMs</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>27 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-14</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:27, 40893 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 00/18] KVM: arm64: selftests: Tests for protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 01/18] KVM: arm64: selftests: Inject an abort before a vCPU's first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 02/18] KVM: selftests: Allow arm64 tests to create protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 03/18] tools: arm-smccc: Add the pKVM memory sharing function IDs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 04/18] KVM: selftests: Record the ucall pool's guest physical address</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 05/18] KVM: arm64: selftests: Add protected-VM boot trampoline</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 06/18] KVM: arm64: selftests: Add protected-VM library helpers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 07/18] KVM: arm64: selftests: Add pkvm_host_abi host-interface test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 08/18] KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 09/18] KVM: arm64: selftests: Add pkvm_mem_share hypercall test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 11/18] KVM: arm64: selftests: Add pkvm_id_regs register and trap test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 12/18] KVM: arm64: selftests: Add pkvm_vcpu_regs register-state test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 13/18] KVM: arm64: selftests: Add pkvm_irq interrupt test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 14/18] KVM: arm64: selftests: Add pkvm_isolation host-access test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle teardown test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 16/18] KVM: arm64: selftests: Add pkvm_exceptions debug and SError test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 17/18] KVM: arm64: selftests: Add pkvm_sve vector-length test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v4 18/18] KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 02/18] KVM: selftests: Allow arm64 tests to create
+ protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle
+ teardown test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 14/18] KVM: arm64: selftests: Add pkvm_isolation
+ host-access test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 02/18] KVM: selftests: Allow arm64 tests to create
+ protected VMs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 16/18] KVM: arm64: selftests: Add pkvm_exceptions
+ debug and SError test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 14/18] KVM: arm64: selftests: Add pkvm_isolation
+ host-access test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle
+ teardown test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 16/18] KVM: arm64: selftests: Add pkvm_exceptions debug
+ and SError test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v11 00/23] coco: guest: Add a shared-granule allocator for host-shared memory</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>24 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-02</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:11 新:13, 8468 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-02]</span> <span class="email-subject">[PATCH v11 00/23] coco: guest: Add a shared-granule allocator for host-shared memory</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-02]</span> <span class="email-subject">[PATCH v11 07/23] x86/mm: Clear memory after successful decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-02]</span> <span class="email-subject">[PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-02]</span> <span class="email-subject">[PATCH v11 23/23] swiotlb: Make rounded shared pool capacity allocatable</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V (Arm) <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-08]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-12]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Borislav Petkov <span class="email-sender">&lt;bp@alien8.de&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Alexey Kardashevskiy <span class="email-sender">&lt;aik@amd.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Alexey Kardashevskiy <span class="email-sender">&lt;aik@amd.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Alexey Kardashevskiy <span class="email-sender">&lt;aik@amd.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Alexey Kardashevskiy <span class="email-sender">&lt;aik@amd.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Aneesh Kumar K.V <span class="email-sender">&lt;aneesh.kumar@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>21 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:21, 12057 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 2/8] KVM: arm64: Disentangle vgic_{put,load}()'s handling of WFI</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 4/8] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 5/8] KVM: arm64: vgic-v5: Drop the vPE resident shadow state</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 7/8] KVM: arm64: vgic-v5: Unblock WFI when enabling the IRS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 8/8] KVM: arm64: vgic-v3: Unblock WFI when enabling the distributor</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 2/8] KVM: arm64: Disentangle vgic_{put,load}()'s
+ handling of WFI</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 5/8] KVM: arm64: vgic-v5: Drop the vPE resident shadow
+ state</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 4/8] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC
+ request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 7/8] KVM: arm64: vgic-v5: Unblock WFI when enabling the
+ IRS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of
+ residency</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 8/8] KVM: arm64: vgic-v3: Unblock WFI when enabling the
+ distributor</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of
+ residency</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of residency</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 00/11] KVM: arm64: Pile of fixes for the vPMU</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>21 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:21, 7589 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 00/11] KVM: arm64: Pile of fixes for the vPMU</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 01/11] KVM: arm64: Freeze counter count after first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 02/11] KVM: arm64: Mask EL2-reserved bits on guest bitmap reads</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 03/11] KVM: arm64: Keep implemented counter mask EL-independent</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 04/11] KVM: arm64: PMU: Preserve EL2 bitmap state during migration</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 05/11] KVM: arm64: nv: Fix cycle counter filtering at EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 06/11] KVM: arm64: nv: Respect MDCR_EL2.HPME in kvm_pmu_counter_increment()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 07/11] KVM: arm64: Invalidate the backing perf event for PMCR_EL0.DP change</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 08/11] KVM: arm64: Invalidate perf events for PMCR_EL0.LP change</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 09/11] KVM: arm64: nv: Invalidate perf events for PMU fields in MDCR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 10/11] KVM: arm64: nv: Invalidate perf events on nested transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 11/11] KVM: arm64: Respect EL filters when manually incrementing counter</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 02/11] KVM: arm64: Mask EL2-reserved bits on guest
+ bitmap reads</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 10/11] KVM: arm64: nv: Invalidate perf events on nested
+ transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 09/11] KVM: arm64: nv: Invalidate perf events for PMU
+ fields in MDCR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 09/11] KVM: arm64: nv: Invalidate perf events for PMU
+ fields in MDCR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 01/11] KVM: arm64: Freeze counter count after first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 10/11] KVM: arm64: nv: Invalidate perf events on nested
+ transitions</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 02/11] KVM: arm64: Mask EL2-reserved bits on guest bitmap
+ reads</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 03/11] KVM: arm64: Keep implemented counter mask
+ EL-independent</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 04/11] KVM: arm64: PMU: Preserve EL2 bitmap state during
+ migration</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v3 0/3] KVM: arm64: Fix GICv5 timer lockdep and WFI doorbell handling</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>15 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-13</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:5 新:10, 5875 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">[PATCH v3 0/3] KVM: arm64: Fix GICv5 timer lockdep and WFI doorbell handling</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">[PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">[PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-13]</span> <span class="email-subject">Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
+ separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
+ separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
+ separate lockdep class</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">RE: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload
+ request</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>13 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:13, 17174 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 01/10] KVM: arm64: gic-v5: Add a shared PA range helper</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 02/10] KVM: arm64: gic-v5: Derive IRS PA range from
+ KVM's address limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 03/10] KVM: selftests: Check VGICv5 IRS PA range</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 04/10] KVM: arm64: gic-v5: Simplify SPI selection for
+ the single virtual IRS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 05/10] KVM: arm64: gic-v5: Simplify validation of the
+ guest IST format</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 06/10] KVM: arm64: gic-v5: Add a helper for RAZ/WI IRS
+ registers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 07/10] KVM: arm64: gic-v5: Store encoded IRS register
+ values</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 08/10] KVM: arm64: gic-v5: Gate VPE selection control on
+ virtual 1ofN</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2 10/10] KVM: selftests: Check irqfd resampling capability
+ on VGICv5</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling
+ as unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>13 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:13, 16739 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 01/10] KVM: arm64: gic-v5: Add a shared PA range helper</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 02/10] KVM: arm64: gic-v5: Derive IRS PA range from KVM's
+ address limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 03/10] KVM: selftests: Check VGICv5 IRS PA range</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 04/10] KVM: arm64: gic-v5: Simplify SPI selection for the
+ single virtual IRS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 05/10] KVM: arm64: gic-v5: Simplify validation of the guest
+ IST format</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 06/10] KVM: arm64: gic-v5: Add a helper for RAZ/WI IRS
+ registers</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 07/10] KVM: arm64: gic-v5: Store encoded IRS register
+ values</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 08/10] KVM: arm64: gic-v5: Gate VPE selection control on
+ virtual 1ofN</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH 10/10] KVM: selftests: Check irqfd resampling capability on
+ VGICv5</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sascha Bischoff <span class="email-sender">&lt;sascha.bischoff@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>11 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-08</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:10, 3592 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-08]</span> <span class="email-subject">[PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v2 0/4] KVM: arm64: vgic-v2: Don't emulate GICV accesses
+ for a VM without a vgic</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v2 1/4] KVM: arm64: vgic: Set the GIC addresses to
+ VGIC_ADDR_UNDEF at VM creation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v2 2/4] KVM: arm64: vgic-v2: Check VGIC model in
+ __vgic_v2_perform_cpuif_access()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v2 3/4] KVM: arm64: vgic-v2: Fix __is_be() for EL0 accesses</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH v2 4/4] KVM: arm64: vgic-v2: Sign extend GICV reads done
+ with LDRSW</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2 3/4] KVM: arm64: vgic-v2: Fix __is_be() for EL0
+ accesses</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2 2/4] KVM: arm64: vgic-v2: Check VGIC model in
+ __vgic_v2_perform_cpuif_access()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2 2/4] KVM: arm64: vgic-v2: Check VGIC model in
+ __vgic_v2_perform_cpuif_access()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2 3/4] KVM: arm64: vgic-v2: Fix __is_be() for EL0
+ accesses</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 0/2] KVM: arm64: nv: Fix a race in stage-2 TLBIs</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>11 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-15</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:11, 9194 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 0/2] KVM: arm64: nv: Fix a race in stage-2 TLBIs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 2/2] KVM: arm64: selftests: Race a stage-2 TLBI with a
+ shadow stage-2 fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH 2/2] KVM: arm64: selftests: Race a stage-2 TLBI with a
+ shadow stage-2 fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 0/2] KVM: arm64: vgic-its: Fix ITS base address after a
+ failed registration</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Raffaele Tranfaglia via B4 Relay <span class="email-sender">&lt;devnull+raffaele.tranfaglia.gmail.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 1/2] KVM: arm64: vgic-its: Clear the ITS base address if
+ registration fails</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Raffaele Tranfaglia via B4 Relay <span class="email-sender">&lt;devnull+raffaele.tranfaglia.gmail.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH 2/2] KVM: arm64: selftests: Test ITS base address retry
+ after a full MMIO bus</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Raffaele Tranfaglia via B4 Relay <span class="email-sender">&lt;devnull+raffaele.tranfaglia.gmail.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH 1/2] KVM: arm64: vgic-its: Clear the ITS base address if
+ registration fails</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH 2/2] KVM: arm64: selftests: Test ITS base address retry
+ after a full MMIO bus</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v3 0/2] KVM: arm64: Don't load hardware vCPU state before first run</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>9 messages</span>
+                    <span>5 participants</span>
+                    <span>Started: 2026-12-06</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:6 新:3, 1682 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-06]</span> <span class="email-subject">[PATCH v3 0/2] KVM: arm64: Don't load hardware vCPU state before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-06]</span> <span class="email-subject">[PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-06]</span> <span class="email-subject">Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Wei-Lin Chang <span class="email-sender">&lt;weilin.chang@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-07]</span> <span class="email-subject">RE: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-07]</span> <span class="email-subject">Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-07]</span> <span class="email-subject">RE: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Justin He <span class="email-sender">&lt;Justin.He@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 0/5] KVM: arm64: vgic: Fix some minor vgic initialization
+ bugs</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>8 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:8, 2856 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 0/5] KVM: arm64: vgic: Fix some minor vgic initialization
+ bugs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 1/5] KVM: arm64: vgic-its: Reset ->vgic_its_base on error
+ path</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 2/5] KVM: arm64: vgic: Don't lower max_vcpus when
+ kvm_vgic_create() fails</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 3/5] KVM: arm64: vgic-v3: Reject REDIST_REGION after a
+ legacy REDIST address</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 4/5] KVM: arm64: selftests: Update the mixed REDIST_REGION
+ and REDIST test</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH 5/5] KVM: arm64: vgic-v5: Read the VM id after the init
+ check when saving ISTs</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 1/5] KVM: arm64: vgic-its: Reset ->vgic_its_base on
+ error path</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 1/5] KVM: arm64: vgic-its: Reset ->vgic_its_base on error
+ path</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v4 0/2] KVM: arm64: nv: Fix stale and duplicate guest S2
+ tracking entries</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>7 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-08</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:5 新:2, 1066 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-08]</span> <span class="email-subject">[PATCH v4 0/2] KVM: arm64: nv: Fix stale and duplicate guest S2
+ tracking entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-08]</span> <span class="email-subject">[PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-08]</span> <span class="email-subject">Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Wei-Lin Chang <span class="email-sender">&lt;weilin.chang@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2 mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 0/3] KVM: arm64: selftests: Add a couple selftests</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>6 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:6, 14851 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH 0/3] KVM: arm64: selftests: Add a couple selftests</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH 1/3] KVM: arm64: nv: Make non-shareable range TLBIs UNDEF
+ if not advertised</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH 2/3] KVM: arm64: selftests: Test the stage-2 TLBIs by IPA
+ of a guest hypervisor</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[PATCH 3/3] KVM: arm64: selftests: Test exceptions injected with
+ KVM_SET_VCPU_EVENTS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH 3/3] KVM: arm64: selftests: Test exceptions injected
+ with KVM_SET_VCPU_EVENTS</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH 2/3] KVM: arm64: selftests: Test the stage-2 TLBIs by
+ IPA of a guest hypervisor</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: Retry a long-term pin of a protected guest page on -ENOMEM</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>6 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-09</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:3 新:3, 885 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">[PATCH] KVM: arm64: Retry a long-term pin of a protected guest page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Vincent Donnefort <span class="email-sender">&lt;vdonnefort@google.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Will Deacon <span class="email-sender">&lt;will@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Vincent Donnefort <span class="email-sender">&lt;vdonnefort@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Will Deacon <span class="email-sender">&lt;will@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH 0/1] firmware: arm_rmm: Delay RMM activation</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>5 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-03</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:4 新:1, 1089 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-03]</span> <span class="email-subject">[PATCH 0/1] firmware: arm_rmm: Delay RMM activation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-03]</span> <span class="email-subject">[PATCH 1/1] firmware: arm_rmm: Delay RMM activation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-03]</span> <span class="email-subject">Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-03]</span> <span class="email-subject">Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Suzuki K Poulose <span class="email-sender">&lt;suzuki.poulose@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v5 0/3] KVM: arm64: Require RAS support and fix guest
+ RAS/MTE state</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>5 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-14</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:5, 2680 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v5 0/3] KVM: arm64: Require RAS support and fix guest
+ RAS/MTE state</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Minhang Zhang via B4 Relay <span class="email-sender">&lt;devnull+sesame_h.qq.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v5 1/3] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM
+ support</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Minhang Zhang via B4 Relay <span class="email-sender">&lt;devnull+sesame_h.qq.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v5 2/3] KVM: arm64: Clear the guest's view of DISR_EL1 when
+ RAS is hidden</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Minhang Zhang via B4 Relay <span class="email-sender">&lt;devnull+sesame_h.qq.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH v5 3/3] KVM: arm64: Only clamp MTE_frac when the VM has MTE</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Minhang Zhang via B4 Relay <span class="email-sender">&lt;devnull+sesame_h.qq.com@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v5 0/3] KVM: arm64: Require RAS support and fix guest RAS/MTE state</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
+ user fault</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>5 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-03</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:4, 651 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-03]</span> <span class="email-subject">[PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
+ user fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache
+ on user fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache
+ on user fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin returns -ENOMEM</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>5 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-15</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:5, 1464 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin returns -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a
+ pin returns -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin
+ returns -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin
+ returns -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Quentin Perret <span class="email-sender">&lt;qperret@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin returns -ENOMEM</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>4 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:4, 2743 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kajetan Puchalski <span class="email-sender">&lt;kajetan.puchalski@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-19]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA limit</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>4 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:4, 2103 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Usama Arif <span class="email-sender">&lt;usama.arif@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
+ limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Usama Arif <span class="email-sender">&lt;usama.arif@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
+ limit</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>4 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-15</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:4, 1683 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE
+ VMAPP errata</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP
+ errata</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Zenghui Yu <span class="email-sender">&lt;zenghui.yu@linux.dev&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM
+ without a vgic</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>4 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-14</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:4, 1221 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM
+ without a vgic</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a VM without a vgic</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a
+ VM without a vgic</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: vgic-v2: Don't emulate GICV accesses for a
+ VM without a vgic</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v4 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>4 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-04</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:3 新:1, 1063 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-04]</span> <span class="email-subject">[PATCH v4 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-04]</span> <span class="email-subject">[PATCH v4 4/9] KVM: arm64: Discard a pending SError when resetting
+ a vcpu</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-06]</span> <span class="email-subject">Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when resetting a vcpu</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when
+ resetting a vcpu</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is enabled</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:3, 3437 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is enabled</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kees Cook <span class="email-sender">&lt;kees@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
+ enabled</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Nathan Chancellor <span class="email-sender">&lt;nathan@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
+ enabled</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kees Cook <span class="email-sender">&lt;kees@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: nv: Sanitize CPTR_EL2</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:3, 1408 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kajetan Puchalski <span class="email-sender">&lt;kajetan.puchalski@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: nv: Sanitize CPTR_EL2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: Accept a full size pKVM fixblock</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:3, 683 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">[PATCH] KVM: arm64: Accept a full size pKVM fixblock</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Accept a full size pKVM fixblock</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Vincent Donnefort <span class="email-sender">&lt;vdonnefort@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Accept a full size pKVM fixblock</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v3] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-07</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:2, 889 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-07]</span> <span class="email-subject">[PATCH v3] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Usama Arif <span class="email-sender">&lt;usama.arif@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [PATCH v3] KVM: arm64: Size the stage-2 memcache from
+ kvm_mmu_cache_min_pages()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Lorenzo Stoakes (ARM) <span class="email-sender">&lt;ljs@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v3] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Usama Arif <span class="email-sender">&lt;usama.arif@linux.dev&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-14</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:3, 1106 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">[PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-18</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:2, 2454 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">[PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Jia He <span class="email-sender">&lt;justin.he@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit
+ EL1 SEA before first run</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: sashiko-bot@kernel.org <span class="email-sender">&lt;sashiko-bot@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
+ FUJITSU-MONAKA Erratum E#030001</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:2, 414 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
+ FUJITSU-MONAKA Erratum E#030001</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Will Deacon <span class="email-sender">&lt;will@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
+ FUJITSU-MONAKA Erratum E#030004</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2] KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-02</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:1, 320 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-02]</span> <span class="email-subject">[PATCH v2] KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-10</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:1, 327 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-10]</span> <span class="email-subject">[PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Atish Patra <span class="email-sender">&lt;atish.patra@linux.dev&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty unmaps</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v3] KVM: arm64: Only emulate an SError's entry for vCPUs
+ with NV</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:2, 787 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v3] KVM: arm64: Only emulate an SError's entry for vCPUs
+ with NV</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dan Carpenter <span class="email-sender">&lt;dan@pereq.eu&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v3] KVM: arm64: Only emulate an SError's entry for vCPUs with NV</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Fuad Tabba <span class="email-sender">&lt;fuad.tabba@linux.dev&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v11 00/31] ARM64 PMU Partitioning</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-11</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:1, 387 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-11]</span> <span class="email-subject">[PATCH v11 00/31] ARM64 PMU Partitioning</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">Re: [PATCH v11 00/31] ARM64 PMU Partitioning</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Colton Lewis <span class="email-sender">&lt;coltonlewis@google.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: Set PG_mte_tagged before copying MTE tags
+ from userspace</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>1 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:1, 165 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [PATCH] KVM: arm64: Set PG_mte_tagged before copying MTE tags
+ from userspace</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Catalin Marinas <span class="email-sender">&lt;catalin.marinas@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH v5] KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>1 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:1, 140 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [PATCH v5] KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: Use %pe to log PMU event creation failures</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>1 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-15</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:1, 335 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH] KVM: arm64: Use %pe to log PMU event creation failures</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Baran Tuna <span class="email-sender">&lt;barant@fastmail.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[PATCH] KVM: arm64: nv: Apply L1's ECV trapping at L2</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>1 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-15</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:1, 382 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-15]</span> <span class="email-subject">[PATCH] KVM: arm64: nv: Apply L1's ECV trapping at L2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kajetan Puchalski <span class="email-sender">&lt;kajetan.puchalski@arm.com&gt;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>RFC</h2>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[RFC v2] OrphanVM: The Caretaker approach for Live Update</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-06</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:1, 1426 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-06]</span> <span class="email-subject">[RFC v2] OrphanVM: The Caretaker approach for Live Update</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Pasha Tatashin <span class="email-sender">&lt;tatashin@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Saravanan D <span class="email-sender">&lt;saravanand@crusoe.ai&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[RFC PATCH 1/1] KVM: arm64: nv: TLBI shadow stage2 after write-protection</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-09</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:1 新:1, 418 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item historical"><span class="historical-marker">[历史]</span> <span class="email-date historical">[2026-12-09]</span> <span class="email-subject">[RFC PATCH 1/1] KVM: arm64: nv: TLBI shadow stage2 after write-protection</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Leonardo Bras <span class="email-sender">&lt;leo.bras@arm.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-14]</span> <span class="email-subject">Re: [RFC PATCH 1/1] KVM: arm64: nv: TLBI shadow stage2 after write-protection</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Leonardo Bras <span class="email-sender">&lt;leo.bras@arm.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[RFC 0/6] KVM: arm64: Add support for virt TLBID</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>1 messages</span>
+                    <span>1 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:1, 203 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [RFC 0/6] KVM: arm64: Add support for virt TLBID</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Kristina =?utf-8?Q?Mart=C5=A1enko?= <span class="email-sender">&lt;kristina.martsenko@arm.com&gt;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>Bug Report</h2>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>Test failures in pre_fault_memory_test in -next</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>3 messages</span>
+                    <span>3 participants</span>
+                    <span>Started: 2026-12-17</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:3, 2865 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Test failures in pre_fault_memory_test in -next</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Mark Brown <span class="email-sender">&lt;broonie@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: Test failures in pre_fault_memory_test in -next</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sean Christopherson <span class="email-sender">&lt;seanjc@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: Test failures in pre_fault_memory_test in -next</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2>GIT PULL</h2>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[GIT PULL] KVM/arm64 updates for Linux 7.4</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>8 messages</span>
+                    <span>4 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:8, 1589 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dmytro Maluka <span class="email-sender">&lt;dmaluka@chromium.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Sean Christopherson <span class="email-sender">&lt;seanjc@google.com&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dmytro Maluka <span class="email-sender">&lt;dmaluka@chromium.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Marc Zyngier <span class="email-sender">&lt;maz@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-17]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Dmytro Maluka <span class="email-sender">&lt;dmaluka@chromium.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for Linux 7.4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Paolo Bonzini <span class="email-sender">&lt;pbonzini@redhat.com&gt;</span></div>
+                </div>
+            </div>
+
+            <div class="thread">
+                <div class="thread-header">
+                    <h3>[GIT PULL] KVM/arm64 updates for 7.5</h3>
+                </div>
+
+                <div class="thread-meta">
+                    <span>2 messages</span>
+                    <span>2 participants</span>
+                    <span>Started: 2026-12-16</span>
+                </div>
+
+                <div class="ai-summary">
+                    [AI 总结失败: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}]<br>策略: 完整 thread (历史:0 新:2, 2840 tokens)
+                </div>
+
+                <h4>Message List</h4>
+                <div class="email-list">
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-16]</span> <span class="email-subject">[GIT PULL] KVM/arm64 updates for 7.5</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Oliver Upton <span class="email-sender">&lt;oupton@kernel.org&gt;</span></div>
+<div class="email-item new"><span class="new-marker">[本周]</span> <span class="email-date">[2026-12-18]</span> <span class="email-subject">Re: [GIT PULL] KVM/arm64 updates for 7.5</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Author: Paolo Bonzini <span class="email-sender">&lt;pbonzini@redhat.com&gt;</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
